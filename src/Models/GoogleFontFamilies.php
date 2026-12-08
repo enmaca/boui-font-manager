@@ -17,7 +17,8 @@ class GoogleFontFamilies extends Model
         'subsets',
         'category',
         'variable',
-        'last_modified'
+        'last_modified',
+        'version'
     ];
 
 
