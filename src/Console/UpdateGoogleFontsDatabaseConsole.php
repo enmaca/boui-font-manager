@@ -137,15 +137,18 @@ class UpdateGoogleFontsDatabaseConsole extends Command
         }
 
         foreach ($googleFontsOfficialTags as $tag) {
-            if (!isset($tag[0], $tag[1])) { continue; }
+            // families.csv rows are "Family,Axes,Group/Tag,Weight" (older files had no
+            // Axes column), so the tag path is always the next-to-last field.
+            if (count($tag) < 3) { continue; }
             $familyName = $tag[0];
+            $tagPath = $tag[count($tag) - 2];
             $familyModel = GoogleFontFamilies::where('family', $familyName)->first();
             if (!$familyModel) {
                 $skippedFamilies++;
                 $this->info("Skipping tags for unknown family: {$familyName}");
                 continue;
             }
-            $tags = explode('/', trim($tag[1], '/'));
+            $tags = explode('/', trim($tagPath, '/'));
             foreach ($tags as $_tag) {
                 $tagModel = GoogleFontTags::updateOrCreate(
                     ['name' => $_tag],
